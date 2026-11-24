@@ -571,31 +571,52 @@ function renderContact() {
 // GSAP Animations
 function initGSAPAnimations() {
     gsap.registerPlugin(ScrollTrigger);
+    if (gsap.config) gsap.config({ nullTargetWarn: false });
 
-    gsap.to('.hero-content', {
-        scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
-        y: 150, opacity: 0.5, ease: 'none'
-    });
+    if (document.querySelector('.hero-content')) {
+        gsap.to('.hero-content', {
+            scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
+            y: 150, opacity: 0.5, ease: 'none'
+        });
+    }
 
     ['.hero-title', '.hero-subtitle', '.hero-tagline', '.hero-cta'].forEach((sel, i) => {
-        gsap.to(sel, { opacity: 1, y: 0, duration: 1, delay: 0.2 + i * 0.2, ease: 'power3.out' });
+        if (document.querySelector(sel)) {
+            gsap.to(sel, { opacity: 1, y: 0, duration: 1, delay: 0.2 + i * 0.2, ease: 'power3.out' });
+        }
     });
 
-    gsap.fromTo('.scroll-indicator', { y: 20, opacity: 0 }, { opacity: 1, y: 0, duration: 1, delay: 1, ease: 'power3.out' });
+    if (document.querySelector('.scroll-indicator')) {
+        gsap.fromTo('.scroll-indicator', { y: 20, opacity: 0 }, { opacity: 1, y: 0, duration: 1, delay: 1, ease: 'power3.out' });
+    }
 
     const scrollConfig = { start: 'top 70%', end: 'bottom 20%', toggleActions: 'play none none reverse' };
 
-    gsap.to('.about-text', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 1, ease: 'power3.out' });
-    gsap.to('.about-stats', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
-    gsap.to('.skill-card', { scrollTrigger: { trigger: '.skills-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
-    gsap.to('.project-card', { scrollTrigger: { trigger: '.projects-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' });
-    gsap.to('.education-section .education-item', { scrollTrigger: { trigger: '.education-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
-    gsap.to('.certifications-section .education-item', { scrollTrigger: { trigger: '.certifications-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+    if (document.querySelector('.about-text')) {
+        gsap.to('.about-text', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 1, ease: 'power3.out' });
+    }
+    if (document.querySelector('.about-stats')) {
+        gsap.to('.about-stats', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+    }
+    if (document.querySelectorAll('.skill-card').length) {
+        gsap.to('.skill-card', { scrollTrigger: { trigger: '.skills-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+    }
+    if (document.querySelectorAll('.project-card').length) {
+        gsap.to('.project-card', { scrollTrigger: { trigger: '.projects-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' });
+    }
+    if (document.querySelectorAll('.education-section .education-item').length) {
+        gsap.to('.education-section .education-item', { scrollTrigger: { trigger: '.education-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+    }
+    if (document.querySelectorAll('.certifications-section .education-item').length) {
+        gsap.to('.certifications-section .education-item', { scrollTrigger: { trigger: '.certifications-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+    }
 
-    gsap.fromTo('.mega-heading',
-        { scale: 0.9, opacity: 0 },
-        { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, scale: 1, opacity: 1, duration: 1, ease: 'power3.out' }
-    );
+    if (document.querySelector('.mega-heading')) {
+        gsap.fromTo('.mega-heading',
+            { scale: 0.9, opacity: 0 },
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, scale: 1, opacity: 1, duration: 1, ease: 'power3.out' }
+        );
+    }
 
     // Premium Text Reveal for Section Titles
     document.querySelectorAll('.section-title').forEach(title => {
@@ -831,22 +852,23 @@ function initPreloader() {
 
 function initThemeToggle() {
     const btn = document.querySelector('.theme-toggle');
+    if (!btn) return;
     const sun = document.querySelector('.sun-icon');
     const moon = document.querySelector('.moon-icon');
 
     if (localStorage.getItem('theme') === 'light') {
         document.body.classList.add('light-theme');
-        sun.style.display = 'none';
-        moon.style.display = 'block';
+        if (sun) sun.style.display = 'none';
+        if (moon) moon.style.display = 'block';
         setTimeout(() => updateThreeTheme(true), 100);
     } else {
         setTimeout(() => updateThreeTheme(false), 100);
     }
 
-    btn?.addEventListener('click', () => {
+    btn.addEventListener('click', () => {
         const isLight = document.body.classList.toggle('light-theme');
-        sun.style.display = isLight ? 'none' : 'block';
-        moon.style.display = isLight ? 'block' : 'none';
+        if (sun) sun.style.display = isLight ? 'none' : 'block';
+        if (moon) moon.style.display = isLight ? 'block' : 'none';
         localStorage.setItem('theme', isLight ? 'light' : 'dark');
         updateThreeTheme(isLight);
     });
@@ -900,47 +922,61 @@ function initClock() {
 }
 
 function animateHeader() {
-    gsap.fromTo('.top-header',
-        { y: -60, opacity: 0 },
-        {
-            y: 0,
-            opacity: 1,
-            duration: 1.2,
-            ease: 'power3.out',
-            delay: 0.4
-        }
-    );
+    if (document.querySelector('.top-header')) {
+        gsap.fromTo('.top-header',
+            { y: -60, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 1.2,
+                ease: 'power3.out',
+                delay: 0.4
+            }
+        );
+    }
 
     // Animate header elements sequentially
-    gsap.fromTo('.profile-pic',
-        { scale: 0, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 0.8 }
-    );
+    if (document.querySelector('.profile-pic')) {
+        gsap.fromTo('.profile-pic',
+            { scale: 0, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 0.8 }
+        );
+    }
 
-    gsap.fromTo('.location',
-        { x: -20, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', delay: 0.9 }
-    );
+    if (document.querySelector('.location')) {
+        gsap.fromTo('.location',
+            { x: -20, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', delay: 0.9 }
+        );
+    }
 
-    gsap.fromTo('.pill-link',
-        { y: -10, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power3.out', delay: 1 }
-    );
+    if (document.querySelectorAll('.pill-link').length) {
+        gsap.fromTo('.pill-link',
+            { y: -10, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.5, stagger: 0.1, ease: 'power3.out', delay: 1 }
+        );
+    }
 
-    gsap.fromTo('.header-clock',
-        { x: 20, opacity: 0 },
-        { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', delay: 1.2 }
-    );
+    if (document.querySelector('.header-clock')) {
+        gsap.fromTo('.header-clock',
+            { x: 20, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.6, ease: 'power3.out', delay: 1.2 }
+        );
+    }
 
-    gsap.fromTo('.resume-download',
-        { scale: 0, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 1.3 }
-    );
+    if (document.querySelector('.resume-download')) {
+        gsap.fromTo('.resume-download',
+            { scale: 0, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 1.3 }
+        );
+    }
 
-    gsap.fromTo('.theme-toggle',
-        { scale: 0, rotate: -180, opacity: 0 },
-        { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 1.4 }
-    );
+    if (document.querySelector('.theme-toggle')) {
+        gsap.fromTo('.theme-toggle',
+            { scale: 0, rotate: -180, opacity: 0 },
+            { scale: 1, rotate: 0, opacity: 1, duration: 0.6, ease: 'back.out(1.7)', delay: 1.4 }
+        );
+    }
 }
 
 function initSecurity() {
