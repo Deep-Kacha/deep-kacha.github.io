@@ -1,0 +1,32 @@
+# Deep Kacha
+
+> Full-Stack Web Developer & B.Tech Computer Engineering Student at RK University, Rajkot, Gujarat, India. Building scalable JavaScript, React, Node.js, .NET, and AI-powered web applications.
+
+## Profile
+- **Name:** Deep Kacha
+- **Role:** Full-Stack Web Developer & Computer Engineering Student
+- **Location:** Rajkot, Gujarat, India
+- **Website:** https://deep-kacha.me/
+- **GitHub:** https://github.com/Deep-Kacha
+- **LinkedIn:** https://linkedin.com/in/deep-kacha
+- **Email:** deepnkacha2256@gmail.com
+- **Resume:** https://deep-kacha.me/Resume/Deep_Kacha_Resume.pdf
+
+## Technical Skills
+- **Frontend:** React, JavaScript (ES6+), HTML5, CSS3
+- **Backend:** Node.js, Express, ASP.NET MVC, ASP.NET Web Forms, C#, PHP
+- **Databases:** PostgreSQL, MongoDB, MySQL, SQL Server, Firebase Realtime Database
+- **Mobile:** Flutter, Dart
+- **Tools:** Git, GitHub, REST APIs
+
+## Featured Projects
+- **Campus Drive Portal (RK University, 2025):** Streamlines campus placement drives. Built across two stacks: PERN (PostgreSQL, Express, React, Node.js) and ASP.NET MVC with SQL Server. Source: https://github.com/Deep-Kacha/TrainingAndPlacementPortal_React
+- **Trackeoo (2024):** Student internship and placement tracking system built with C#, ASP.NET Web Forms, and SQL Server. Source: https://github.com/Deep-Kacha/Trackeoo
+- **Express Car (2025):** Cross-platform car rental mobile app built with Flutter, Dart, Firebase Authentication, and Realtime Database. Source: https://github.com/Deep-Kacha/Car-Rent-App
+- **Cook-Book (2024):** Full-stack recipe management platform built with PHP, MySQL, and AJAX. Source: https://github.com/Deep-Kacha/Cook-Book
+- **GitHub User Finder (2024):** Real-time GitHub profile search tool using JavaScript and the GitHub REST API. Live: https://deep-kacha.github.io/Github-User-Finder/
+
+## Education & Achievements
+- **B.Tech in Computer Engineering** — RK University, Rajkot (2023–Present, CGPA: 7.63)
+- **Certifications:** The Complete JavaScript Developer (Udemy, Jan 2026); The Joy of Computing Using Python (NPTEL Elite, 2025)
+- **Hackathons:** CodeMind AI Hackathon (RK University, 2026), CONVERSANTECH (Darshan University, 2025), SOCIOHACK (IIT Gandhinagar, 2025), TECHNOPLANET / IDEATHON (RK University, 2024)
