@@ -20,7 +20,7 @@
 - **Tools:** Git, GitHub, REST APIs
 
 ## Featured Projects
-- **Campus Drive Portal (RK University, 2025):** Streamlines campus placement drives. Built across two stacks: PERN (PostgreSQL, Express, React, Node.js) and ASP.NET MVC with SQL Server. Source: https://github.com/Deep-Kacha/TrainingAndPlacementPortal_React
+- **Campus Drive Portal (RK University, 2025):** Streamlines campus placement drives. Built across two stacks: PERN (PostgreSQL, Express, React, Node.js) and ASP.NET MVC with SQL Server. Source: https://github.com/Deep-Kacha/TrainingAndPlacementPortal_React | PERN Live: https://rku-tp-portal-react.vercel.app/ | .NET Live: https://rku-tp-portal-net.vercel.app/
 - **Trackeoo (2024):** Student internship and placement tracking system built with C#, ASP.NET Web Forms, and SQL Server. Source: https://github.com/Deep-Kacha/Trackeoo
 - **Express Car (2025):** Cross-platform car rental mobile app built with Flutter, Dart, Firebase Authentication, and Realtime Database. Source: https://github.com/Deep-Kacha/Car-Rent-App
 - **Cook-Book (2024):** Full-stack recipe management platform built with PHP, MySQL, and AJAX. Source: https://github.com/Deep-Kacha/Cook-Book

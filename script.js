@@ -6,6 +6,7 @@ const resumeData = {
             "Web Developer",
             "MERN Stack Developer",
             ".NET Developer",
+            "AI Enthusiast",
             "Tech Enthusiast",
             "Software Craftsman",
             "AI-Powered Web Developer"
@@ -46,7 +47,11 @@ const resumeData = {
             description: "A comprehensive platform built for RK University to streamline and manage campus placement drives. Due to specific technology dependencies, this project was architected across two distinct tech stacks: a traditional .NET stack and a modern PERN stack (PostgreSQL, Express, React, Node.js).",
             tech: ["React", "Node.js", "Express", "PostgreSQL", "C#", "ASP.NET MVC", "SQL Server"],
             year: "2025",
-            github: "https://github.com/Deep-Kacha/TrainingAndPlacementPortal_React"
+            github: "https://github.com/Deep-Kacha/TrainingAndPlacementPortal_React",
+            liveLinks: [
+                { label: "PERN Live", url: "https://rku-tp-portal-react.vercel.app/" },
+                { label: ".NET Live", url: "https://rku-tp-portal-net.vercel.app/" }
+            ]
         },
         {
             title: "Trackeoo (Placement - Internship Tracker)",
@@ -190,6 +195,7 @@ function onWindowResize() {
 
 function animate() {
     requestAnimationFrame(animate);
+    if (document.hidden || !renderer || !scene || !camera) return;
 
     meshes.forEach((mesh, i) => {
         if (i === meshes.length - 1) return;
@@ -342,19 +348,31 @@ function initNavigation() {
         });
     });
 
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) link.classList.add('active');
-                });
-            }
-        });
-    }, { threshold: 0.3 });
+    const trackedSections = Array.from(document.querySelectorAll('.section, .mega-contact-section'));
 
-    document.querySelectorAll('.section, .mega-contact-section').forEach(section => observer.observe(section));
+    function updateActiveNav() {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        let activeId = trackedSections[0]?.id || 'hero';
+
+        if (atBottom) {
+            activeId = 'contact';
+        } else {
+            const triggerPoint = window.innerHeight * 0.38;
+            for (const sec of trackedSections) {
+                const rect = sec.getBoundingClientRect();
+                if (rect.top <= triggerPoint) {
+                    activeId = sec.id;
+                }
+            }
+        }
+
+        navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+        });
+    }
+
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
 
     // Resume Download + Open New Tab Logic
     const resumeBtn = document.getElementById('resume-btn');
@@ -479,7 +497,7 @@ function renderSkills() {
     resumeData.skills.forEach((skill, i) => {
         html += `
             <div class="skill-card small-card" style="animation-delay: ${i * 0.05}s">
-                <i class="${skill.icon} skill-logo"></i>
+                <i class="${skill.icon} skill-logo" aria-hidden="true"></i>
                 <div class="skill-name">${skill.name}</div>
             </div>`;
     });
@@ -500,15 +518,20 @@ function renderProjects() {
                 <p class="project-description">${p.description}</p>
                 <div class="project-tech">${techTags}</div>
                 <div class="project-footer">
-                    <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ${p.title} source code on GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        <span class="sr-only">View ${p.title} on GitHub</span>
-                    </a>
+                    ${p.liveLinks ? p.liveLinks.map(l => `
+                    <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="project-link live-link" aria-label="View ${p.title} ${l.label}">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        <span>${l.label}</span>
+                    </a>`).join('') : ''}
                     ${p.live ? `
                     <a href="${p.live}" target="_blank" rel="noopener noreferrer" class="project-link live-link" aria-label="View ${p.title} Live Demo">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
                         <span>Live Demo</span>
                     </a>` : ''}
+                    <a href="${p.github}" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="View ${p.title} source code on GitHub">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        <span class="sr-only">View ${p.title} on GitHub</span>
+                    </a>
                 </div>
             </article>`;
     });
@@ -582,7 +605,7 @@ function initGSAPAnimations() {
     if (document.querySelector('.hero-content')) {
         gsap.to('.hero-content', {
             scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true },
-            y: 150, opacity: 0.5, ease: 'none'
+            y: 80, opacity: 0, ease: 'none'
         });
     }
 
@@ -596,56 +619,85 @@ function initGSAPAnimations() {
         gsap.fromTo('.scroll-indicator', { y: 20, opacity: 0 }, { opacity: 1, y: 0, duration: 1, delay: 1, ease: 'power3.out' });
     }
 
-    const scrollConfig = { start: 'top 70%', end: 'bottom 20%', toggleActions: 'play none none reverse' };
+    const scrollConfig = { start: 'top 92%', end: 'bottom 8%', toggleActions: 'play reverse play reverse' };
 
     if (document.querySelector('.about-text')) {
-        gsap.to('.about-text', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 1, ease: 'power3.out' });
+        gsap.to('.about-text', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.95, ease: 'power2.out' });
     }
     if (document.querySelector('.about-stats')) {
-        gsap.to('.about-stats', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 1, delay: 0.3, ease: 'power3.out' });
+        gsap.to('.about-stats', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.95, delay: 0.2, ease: 'power2.out' });
     }
     if (document.querySelectorAll('.skill-card').length) {
-        gsap.to('.skill-card', { scrollTrigger: { trigger: '.skills-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+        gsap.to('.skill-card', { scrollTrigger: { trigger: '.skills-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.85, stagger: 0.07, ease: 'power2.out' });
     }
     if (document.querySelectorAll('.project-card').length) {
-        gsap.to('.project-card', { scrollTrigger: { trigger: '.projects-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.8, stagger: 0.15, ease: 'power3.out' });
+        gsap.to('.project-card', { scrollTrigger: { trigger: '.projects-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' });
     }
     if (document.querySelectorAll('.education-section .education-item').length) {
-        gsap.to('.education-section .education-item', { scrollTrigger: { trigger: '.education-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+        gsap.to('.education-section .education-item', { scrollTrigger: { trigger: '.education-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' });
     }
     if (document.querySelectorAll('.certifications-section .education-item').length) {
-        gsap.to('.certifications-section .education-item', { scrollTrigger: { trigger: '.certifications-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out' });
+        gsap.to('.certifications-section .education-item', { scrollTrigger: { trigger: '.certifications-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' });
+    }
+
+    if (document.querySelector('.stack-table-wrapper')) {
+        gsap.fromTo('.stack-table-wrapper',
+            { y: 30, opacity: 0, scale: 0.97 },
+            { scrollTrigger: { trigger: '.stack-table-wrapper', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power2.out' }
+        );
+    }
+
+    if (document.querySelectorAll('.faq-item').length) {
+        gsap.fromTo('.faq-item',
+            { y: 28, opacity: 0, scale: 0.97 },
+            { scrollTrigger: { trigger: '.faq-section', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.85, stagger: 0.12, ease: 'power2.out' }
+        );
     }
 
     if (document.querySelector('.mega-heading')) {
         gsap.fromTo('.mega-heading',
-            { scale: 0.9, opacity: 0 },
-            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, scale: 1, opacity: 1, duration: 1, ease: 'power3.out' }
+            { scale: 0.93, opacity: 0 },
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, scale: 1, opacity: 1, duration: 1.0, ease: 'power2.out' }
         );
     }
 
-    // Premium Text Reveal for Section Titles
+    if (document.querySelector('.mega-subtitle')) {
+        gsap.fromTo('.mega-subtitle',
+            { y: 22, opacity: 0 },
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, y: 0, opacity: 1, duration: 0.9, delay: 0.18, ease: 'power2.out' }
+        );
+    }
+
+    if (document.querySelector('.mega-cta-group')) {
+        gsap.fromTo('.mega-cta-group',
+            { y: 22, opacity: 0, scale: 0.95 },
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.9, delay: 0.3, ease: 'power2.out' }
+        );
+    }
+
+    // Smooth & clearly visible reveal for Section Titles as they enter viewport
     document.querySelectorAll('.section-title').forEach(title => {
         gsap.fromTo(title,
             {
-                clipPath: 'polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)',
-                y: 40,
+                y: 22,
                 opacity: 0
             },
             {
-                clipPath: 'polygon(0 0%, 100% 0%, 100% 100%, 0% 100%)',
                 y: 0,
                 opacity: 1,
-                duration: 1.2,
-                ease: 'power4.out',
+                duration: 0.85,
+                ease: 'power2.out',
                 scrollTrigger: {
                     trigger: title,
-                    start: 'top 85%',
-                    toggleActions: 'play none none reverse'
+                    start: 'top 95%',
+                    end: 'bottom 5%',
+                    toggleActions: 'play reverse play reverse'
                 }
             }
         );
     });
+
+    ScrollTrigger.refresh();
 }
 
 function animateSkillBars() {
@@ -773,7 +825,7 @@ function initMagneticButtons() {
     // Skip on touch devices to prevent stuck states
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    const magnets = document.querySelectorAll('.btn, .pill-link, .resume-download, .footer-icon-btn, .mouse, .sidebar-icon, .floating-sidebar-right');
+    const magnets = document.querySelectorAll('.btn, .pill-link, .resume-download, .footer-icon-btn, .mouse, .sidebar-icon');
 
     magnets.forEach(magnet => {
         magnet.addEventListener('mousemove', (e) => {
@@ -1014,8 +1066,6 @@ function init() {
     renderCertifications();
     renderContact();
 
-    initThreeJS();
-    initCustomCursor();
     initNavigation();
     initGSAPAnimations();
     initContactForm();
@@ -1025,11 +1075,22 @@ function init() {
     initSmoothScroll();
     initClock();
     animateHeader();
-    initSecurity();
-    initMagneticButtons();
     resetScrollPosition();
 
-    setTimeout(init3DTilt, 500);
+    // Defer non-critical visual & interactive effects until after load/idle
+    const runIdle = window.requestIdleCallback || ((cb) => setTimeout(cb, 200));
+    runIdle(() => {
+        initCustomCursor();
+        initMagneticButtons();
+        initSecurity();
+        init3DTilt();
+    });
+
+    if (document.readyState === 'complete') {
+        setTimeout(initThreeJS, 250);
+    } else {
+        window.addEventListener('load', () => setTimeout(initThreeJS, 250), { once: true });
+    }
 }
 
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();

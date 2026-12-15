@@ -16,7 +16,8 @@
     <link rel="canonical" href="https://deep-kacha.me/">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
     <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta property="article:modified_time" content="2026-12-12T00:00:00Z">
+    <meta name="format-detection" content="telephone=no">
+    <meta property="article:modified_time" content="2026-12-15T00:00:00Z">
 
     <!-- ═══════════════════════════════════════════════ -->
     <!-- OPEN GRAPH / FACEBOOK / LINKEDIN               -->
@@ -46,7 +47,6 @@
     <!-- FAVICON & THEME                                -->
     <!-- ═══════════════════════════════════════════════ -->
     <meta name="theme-color" content="#000000">
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
     <link rel="shortcut icon" href="favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -65,12 +65,11 @@
       "jobTitle": "Full-Stack Web Developer",
       "description": "Computer engineering student and full-stack web developer building JavaScript, React, Node.js, .NET, and AI-powered web applications.",
       "email": "mailto:deepnkacha2256@gmail.com",
-      "telephone": "+91-93741-80975",
       "alumniOf": {
         "@type": "CollegeOrUniversity",
         "name": "RK University, Rajkot"
       },
-      "knowsAbout": ["JavaScript", "React", "Node.js", "Express", "PostgreSQL", "MongoDB", ".NET", "C#", "Flutter", "Firebase", "Web Development"],
+      "knowsAbout": ["JavaScript", "React", "Node.js", "Express", "PostgreSQL", "MongoDB", "MySQL", "SQL Server", "ASP.NET", "C#", "PHP", "Flutter", "Dart", "Firebase", "Full-Stack Web Development"],
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Rajkot",
@@ -87,6 +86,7 @@
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://deep-kacha.me/#website",
       "name": "Deep Kacha Portfolio",
       "url": "https://deep-kacha.me/",
       "inLanguage": "en",
@@ -97,15 +97,108 @@
     {
       "@context": "https://schema.org",
       "@type": "ProfilePage",
+      "@id": "https://deep-kacha.me/#webpage",
       "name": "Deep Kacha | Full-Stack Web Developer & Software Portfolio",
       "url": "https://deep-kacha.me/",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://deep-kacha.me/#website" },
       "datePublished": "2026-01-01T00:00:00Z",
-      "dateModified": "2026-12-12T00:00:00Z",
+      "dateModified": "2026-12-15T00:00:00Z",
       "mainEntity": { "@id": "https://deep-kacha.me/#person" },
+      "hasPart": { "@id": "https://deep-kacha.me/#projects-list" },
       "speakable": {
         "@type": "SpeakableSpecification",
         "cssSelector": [".hero-tagline", ".about-description", ".faq-answer"]
       }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": "https://deep-kacha.me/#projects-list",
+      "name": "Featured Software & Web Development Projects by Deep Kacha",
+      "numberOfItems": 5,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Campus Drive Portal (Built For RK University)",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "url": "https://rku-tp-portal-react.vercel.app/",
+            "sameAs": "https://rku-tp-portal-net.vercel.app/",
+            "codeRepository": "https://github.com/Deep-Kacha/TrainingAndPlacementPortal_React",
+            "programmingLanguage": ["JavaScript", "React", "Node.js", "Express", "PostgreSQL", "C#", "ASP.NET MVC"],
+            "dateCreated": "2025",
+            "description": "A comprehensive platform built for RK University to streamline and manage campus placement drives across PERN and .NET stacks.",
+            "author": { "@id": "https://deep-kacha.me/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Trackeoo (Placement - Internship Tracker)",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Web",
+            "codeRepository": "https://github.com/Deep-Kacha/Trackeoo",
+            "programmingLanguage": ["C#", "ASP.NET Web Forms", "SQL Server", "HTML", "CSS"],
+            "dateCreated": "2024",
+            "description": "A student internship and placement tracking system that simplifies monitoring, reporting, and record management.",
+            "author": { "@id": "https://deep-kacha.me/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Express Car",
+            "applicationCategory": "TravelApplication",
+            "operatingSystem": "Android, iOS",
+            "codeRepository": "https://github.com/Deep-Kacha/Car-Rent-App",
+            "programmingLanguage": ["Flutter", "Dart", "Firebase"],
+            "dateCreated": "2025",
+            "description": "A cross-platform car rental mobile application built with Flutter, Dart, Firebase Authentication, and Realtime Database.",
+            "author": { "@id": "https://deep-kacha.me/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "Cook-Book",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web",
+            "codeRepository": "https://github.com/Deep-Kacha/Cook-Book",
+            "programmingLanguage": ["PHP", "MySQL", "HTML", "CSS", "AJAX"],
+            "dateCreated": "2024",
+            "description": "A full-stack recipe platform with user authentication, category-wise recipe management, and CRUD operations.",
+            "author": { "@id": "https://deep-kacha.me/#person" }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "SoftwareApplication",
+            "name": "GitHub User Finder",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "url": "https://deep-kacha.github.io/Github-User-Finder/",
+            "codeRepository": "https://github.com/Deep-Kacha/Github-User-Finder",
+            "programmingLanguage": ["JavaScript", "REST API", "HTML", "CSS"],
+            "dateCreated": "2024",
+            "description": "A GitHub profile search tool using the GitHub REST API and async/await JavaScript for real-time profile exploration.",
+            "author": { "@id": "https://deep-kacha.me/#person" }
+          }
+        }
+      ]
     }
     </script>
     <script type="application/ld+json">
@@ -165,18 +258,18 @@
         },
         {
           "@type": "Question",
-          "name": "What is Deep Kacha's educational background and hackathon experience?",
+          "name": "What is Deep Kacha's educational background?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Deep Kacha is pursuing a B.Tech in Computer Engineering at RK University with a 7.63 CGPA and has competed in four hackathons, including SOCIOHACK at IIT Gandhinagar and CodeMind AI Hackathon."
+            "text": "Deep Kacha is pursuing a B.Tech in Computer Engineering at RK University with a 7.63 CGPA and has competed in four hackathons, including SOCIOHACK at IIT Gandhinagar."
           }
         },
         {
           "@type": "Question",
-          "name": "How can you contact or hire Deep Kacha?",
+          "name": "How to collaborate with or hire Deep Kacha?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "You can email him at deepnkacha2256@gmail.com, use the contact form on deep-kacha.me, or connect via GitHub and LinkedIn for internships, freelance work, or full-time software roles."
+            "text": "You can reach out for internships, freelance projects, or full-time software engineering roles in three quick steps: Review featured projects and download the resume PDF from the header, click Send Me An Email or write directly to deepnkacha2256@gmail.com, and share your project goals or role details to schedule a quick call."
           }
         }
       ]
@@ -208,11 +301,18 @@
     <!-- ═══════════════════════════════════════════════ -->
     <!-- STYLES                                         -->
     <!-- ═══════════════════════════════════════════════ -->
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <!-- Google Fonts (async non-blocking) + Preload -->
+    <link rel="preload" as="style" href="style.css">
+    <link rel="preload" as="image" href="assets/profile.webp" type="image/webp">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+    <noscript>
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+        <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    </noscript>
 </head>
 
 <body>
@@ -221,18 +321,18 @@
 
 
     <!-- Scroll Progress Bar -->
-    <div class="scroll-progress"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Preloader -->
-    <div class="preloader">
+    <div class="preloader" aria-hidden="true">
         <div class="loader-content">
             <span class="loader-text">DK</span>
         </div>
     </div>
 
     <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-follower" aria-hidden="true"></div>
 
     <!-- Floating Social Sidebar -->
     <div class="floating-sidebar-left">
@@ -251,12 +351,12 @@
     </div>
 
     <!-- Floating Badge Sidebar -->
-    <div class="floating-sidebar-right">
+    <div class="floating-sidebar-right" aria-hidden="true">
         <span>PORTFOLIO '26</span>
     </div>
 
     <!-- Three.js Canvas -->
-    <canvas id="webgl-canvas"></canvas>
+    <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
     <!-- Header -->
     <header class="top-header">
@@ -266,57 +366,66 @@
             <div class="profile-pop"><img src="assets/profile.webp" alt="Deep Kacha" width="150" height="150" loading="lazy" decoding="async"></div>
         </div>
 
-        <nav class="pill-nav">
-            <a href="#hero" class="pill-link active">
+        <nav class="pill-nav" aria-label="Primary navigation">
+            <a href="#hero" class="pill-link active" aria-label="Home">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 </svg>
                 <span>Home</span>
             </a>
-            <a href="#about" class="pill-link">
+            <a href="#about" class="pill-link" aria-label="About">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                 </svg>
                 <span>About</span>
             </a>
-            <a href="#skills" class="pill-link">
+            <a href="#skills" class="pill-link" aria-label="Skills">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="16 18 22 12 16 6"></polyline>
                     <polyline points="8 6 2 12 8 18"></polyline>
                 </svg>
                 <span>Skills</span>
             </a>
-            <a href="#projects" class="pill-link">
+            <a href="#projects" class="pill-link" aria-label="Work">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                 </svg>
                 <span>Work</span>
             </a>
-            <a href="#education" class="pill-link">
+            <a href="#education" class="pill-link" aria-label="Education">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                     <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                 </svg>
                 <span>Education</span>
             </a>
-            <a href="#certifications" class="pill-link">
+            <a href="#certifications" class="pill-link" aria-label="Certification">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="8" r="7"></circle>
                     <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                 </svg>
                 <span>Certification</span>
             </a>
-            <a href="#contact" class="pill-link">
+            <a href="#faq" class="pill-link" aria-label="FAQ">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>FAQ</span>
+            </a>
+            <a href="#contact" class="pill-link" aria-label="Contact">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
                 </svg>
                 <span>Contact</span>
@@ -344,7 +453,7 @@
         <div class="container">
             <div class="hero-content">
                 <h1 class="hero-title" id="hero-heading">Deep Kacha <span class="sr-only">- Full-Stack Web &amp; JavaScript Development Portfolio</span></h1>
-                <p class="hero-subtitle"></p>
+                <p class="hero-subtitle">Full-Stack Web Developer</p>
                 <p class="hero-tagline">Crafting maintainable software solutions with modern web technologies. Passionate about problem-solving, clean code, and creating scalable applications.</p>
 
                 <div class="hero-cta">
@@ -366,14 +475,13 @@
             <h2 class="section-title" id="about-heading">About Me</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p class="about-description"></p>
-                    <div class="about-highlights"></div>
-                    <dl class="about-facts" aria-label="Developer Profile Summary">
-                        <div class="fact-item"><dt>Role</dt><dd>Full-Stack Web &amp; .NET Developer</dd></div>
-                        <div class="fact-item"><dt>University</dt><dd>RK University, Rajkot (B.Tech CE)</dd></div>
-                        <div class="fact-item"><dt>Core Stack</dt><dd>JavaScript, React, Node.js, Express, .NET</dd></div>
-                        <div class="fact-item"><dt>Availability</dt><dd>Open to Internships &amp; Software Roles</dd></div>
-                    </dl>
+                    <p class="about-description">Entry-level professional with practical experience in developing maintainable software solutions. Adept at problem-solving, debugging, and creating modular, scalable applications. Strong understanding of development best practices, code quality, and collaboration. Committed to contributing value while continuously improving technical skills.</p>
+                    <div class="about-highlights">
+                        <div class="highlight-item"><div class="highlight-icon"></div><span>B.Tech in Computer Engineering (CGPA: 7.63)</span></div>
+                        <div class="highlight-item"><div class="highlight-icon"></div><span>3+ Hackathon participations including IIT Gandhinagar</span></div>
+                        <div class="highlight-item"><div class="highlight-icon"></div><span>Certified in JavaScript and Python programming</span></div>
+                        <div class="highlight-item"><div class="highlight-icon"></div><span>Expertise in Full-Stack Web Development</span></div>
+                    </div>
                 </div>
                 <div class="about-stats">
                     <div class="stat-card">
@@ -399,7 +507,7 @@
             <h2 class="section-title" id="skills-heading">Technical Skills</h2>
             <div class="skills-grid"></div>
             <div class="stack-table-wrapper">
-                <h3 class="subsection-heading" id="stack-summary-heading">Core Stack &amp; Domain Summary</h3>
+                <h2 class="section-title stack-summary-title" id="stack-summary-heading">Core Stack &amp; Domain Summary</h2>
                 <table class="stack-table">
                     <thead>
                         <tr>
@@ -410,19 +518,19 @@
                     </thead>
                     <tbody>
                         <tr>
-                            <td>Frontend Web</td>
-                            <td>React, JavaScript (ES6+), HTML5, CSS3</td>
-                            <td>Campus Drive Portal, GitHub User Finder</td>
+                            <td data-label="Domain">Frontend Web</td>
+                            <td data-label="Primary Technologies">React, JavaScript (ES6+), HTML5, CSS3</td>
+                            <td data-label="Applied In">Campus Drive Portal, GitHub User Finder</td>
                         </tr>
                         <tr>
-                            <td>Backend &amp; APIs</td>
-                            <td>Node.js, Express, ASP.NET MVC, C#, PHP</td>
-                            <td>Campus Drive Portal, Trackeoo, Cook-Book</td>
+                            <td data-label="Domain">Backend &amp; APIs</td>
+                            <td data-label="Primary Technologies">Node.js, Express, ASP.NET MVC, C#, PHP</td>
+                            <td data-label="Applied In">Campus Drive Portal, Trackeoo, Cook-Book</td>
                         </tr>
                         <tr>
-                            <td>Databases &amp; Mobile</td>
-                            <td>PostgreSQL, MongoDB, MySQL, SQL Server, Flutter, Firebase</td>
-                            <td>Express Car, Campus Drive Portal, Trackeoo</td>
+                            <td data-label="Domain">Databases &amp; Mobile</td>
+                            <td data-label="Primary Technologies">PostgreSQL, MongoDB, MySQL, SQL Server, Flutter, Firebase</td>
+                            <td data-label="Applied In">Express Car, Campus Drive Portal, Trackeoo</td>
                         </tr>
                     </tbody>
                 </table>
@@ -452,41 +560,66 @@
             <h2 class="section-title" id="certifications-heading">Certifications &amp; Achievements</h2>
             <div class="education-timeline" id="certifications-list"></div>
 
-            <h2 class="section-title" id="hackathons-heading" style="margin-top: 4rem;">Hackathons</h2>
+            <h2 class="section-title subsection-gap" id="hackathons-heading">Hackathons</h2>
             <div class="education-timeline" id="hackathons-list"></div>
         </div>
     </section>
 
-    <!-- FAQ & Quick Answers (AEO / GEO) -->
+    <!-- FAQ & Quick Answers (AEO / GEO Dropdowns) -->
     <section id="faq" class="section faq-section">
         <div class="container">
             <h2 class="section-title" id="faq-heading">Frequently Asked Questions</h2>
-            <div class="faq-grid">
-                <article class="faq-card">
-                    <h3 class="faq-question" id="faq-who">Who is Deep Kacha?</h3>
-                    <p class="faq-answer">Deep Kacha is a full-stack web developer and B.Tech Computer Engineering student at RK University in Rajkot, Gujarat. He builds fast, scalable web and mobile applications.</p>
-                </article>
-                <article class="faq-card">
-                    <h3 class="faq-question" id="faq-tech">What technologies does Deep Kacha specialize in?</h3>
-                    <p class="faq-answer">He specializes in JavaScript, React, Node.js, Express, PostgreSQL, MongoDB, ASP.NET, C#, and Flutter with Firebase.</p>
-                </article>
-                <article class="faq-card">
-                    <h3 class="faq-question" id="faq-projects">What projects has Deep Kacha built?</h3>
-                    <p class="faq-answer">His key projects include the Campus Drive Portal for RK University (PERN and .NET), Trackeoo placement tracker, Express Car rental app in Flutter, Cook-Book, and GitHub User Finder.</p>
-                </article>
-                <article class="faq-card">
-                    <h3 class="faq-question" id="faq-education">What is Deep Kacha's educational background?</h3>
-                    <p class="faq-answer">Deep Kacha is pursuing a B.Tech in Computer Engineering at RK University with a 7.63 CGPA and has competed in four hackathons, including SOCIOHACK at IIT Gandhinagar.</p>
-                </article>
-                <article class="faq-card faq-card-wide">
-                    <h3 class="faq-question" id="faq-collaborate">How to collaborate with or hire Deep Kacha?</h3>
-                    <p class="faq-answer">You can reach out for internships, freelance projects, or full-time software engineering roles in three quick steps:</p>
-                    <ol class="faq-steps">
-                        <li>Review featured projects and download the resume PDF from the header.</li>
-                        <li>Click "Send Me An Email" below or write directly to deepnkacha2256@gmail.com.</li>
-                        <li>Share your project goals or role details to schedule a quick call.</li>
-                    </ol>
-                </article>
+            <div class="faq-list">
+                <details class="faq-item">
+                    <summary class="faq-question" id="faq-who">
+                        <span>Who is Deep Kacha?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer-wrap">
+                        <p class="faq-answer">Deep Kacha is a full-stack web developer and B.Tech Computer Engineering student at RK University in Rajkot, Gujarat. He builds fast, scalable web and mobile applications.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" id="faq-tech">
+                        <span>What technologies does Deep Kacha specialize in?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer-wrap">
+                        <p class="faq-answer">He specializes in JavaScript, React, Node.js, Express, PostgreSQL, MongoDB, ASP.NET, C#, and Flutter with Firebase.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" id="faq-projects">
+                        <span>What projects has Deep Kacha built?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer-wrap">
+                        <p class="faq-answer">His key projects include the Campus Drive Portal for RK University (PERN and .NET), Trackeoo placement tracker, Express Car rental app in Flutter, Cook-Book, and GitHub User Finder.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" id="faq-education">
+                        <span>What is Deep Kacha's educational background?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer-wrap">
+                        <p class="faq-answer">Deep Kacha is pursuing a B.Tech in Computer Engineering at RK University with a 7.63 CGPA and has competed in four hackathons, including SOCIOHACK at IIT Gandhinagar.</p>
+                    </div>
+                </details>
+                <details class="faq-item">
+                    <summary class="faq-question" id="faq-collaborate">
+                        <span>How to collaborate with or hire Deep Kacha?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </summary>
+                    <div class="faq-answer-wrap">
+                        <p class="faq-answer">You can reach out for internships, freelance projects, or full-time software engineering roles in three quick steps:</p>
+                        <ol class="faq-steps">
+                            <li>Review featured projects and download the resume PDF from the header.</li>
+                            <li>Click "Send Me An Email" below or write directly to deepnkacha2256@gmail.com.</li>
+                            <li>Share your project goals or role details to schedule a quick call.</li>
+                        </ol>
+                    </div>
+                </details>
             </div>
         </div>
     </section>
@@ -506,7 +639,7 @@
     </main>
 
     <!-- Contact Modal -->
-    <div class="contact-modal" id="contact-modal">
+    <div class="contact-modal" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-heading">
         <div class="modal-overlay" id="modal-overlay"></div>
         <div class="modal-content">
             <button class="modal-close" id="close-contact-modal" aria-label="Close contact form">&times;</button>
@@ -553,33 +686,18 @@
 
     <!-- Footer -->
     <footer class="mega-footer">
-        <nav aria-label="Footer navigation" class="footer-nav">
-            <a href="#hero">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#faq">FAQ</a>
-            <a href="#contact">Contact</a>
-            <a href="Resume/Deep_Kacha_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
-            <a href="/llms.txt">llms.txt</a>
-            <a href="/sitemap.xml">Sitemap</a>
-        </nav>
-
         <!-- Contact Details -->
         <div class="footer-contact-row">
             <span><i class="fas fa-envelope" aria-hidden="true"></i> deepnkacha2256@gmail.com</span>
-            <span class="footer-contact-divider">|</span>
-            <span><i class="fas fa-phone" aria-hidden="true"></i> +91 93741 80975</span>
             <span class="footer-contact-divider">|</span>
             <span><i class="fas fa-map-marker-alt" aria-hidden="true"></i> Rajkot, Gujarat, India</span>
         </div>
 
         <!-- Copyright -->
-        <p class="copyright">&copy; <time datetime="2026">2026</time> Deep Kacha. All rights reserved. &bull; Updated <time datetime="2026-12-12">Dec 12, 2026</time></p>
+        <p class="copyright">&copy; <time datetime="2026">2026</time> Deep Kacha. All rights reserved.</p>
 
         <!-- Full-width Watermark -->
-        <div class="footer-watermark">DEEP KACHA</div>
+        <div class="footer-watermark" aria-hidden="true">DEEP KACHA</div>
     </footer>
 
     <script src="script.js" defer></script>
