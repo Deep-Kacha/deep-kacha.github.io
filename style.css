@@ -22,6 +22,7 @@
 }
 
 html {
+    background-color: var(--color-bg-dark);
     overflow-x: hidden;
     scrollbar-width: none;
 }
@@ -532,18 +533,6 @@ body.light-theme .theme-toggle:hover {
     position: relative;
     display: flex;
     align-items: center;
-}
-
-.about-section,
-.skills-section,
-.projects-section,
-.education-section,
-.certifications-section,
-.faq-section,
-.mega-contact-section,
-.mega-footer {
-    content-visibility: auto;
-    contain-intrinsic-size: 1px 450px;
 }
 
 .container {
@@ -1527,6 +1516,10 @@ body.light-theme .theme-toggle:hover {
 @media (max-width: 1024px) {
     :root {
         --section-gap: 5rem;
+    }
+
+    body {
+        background-attachment: scroll;
     }
 
     .hero-title {

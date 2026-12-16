@@ -619,59 +619,77 @@ function initGSAPAnimations() {
         gsap.fromTo('.scroll-indicator', { y: 20, opacity: 0 }, { opacity: 1, y: 0, duration: 1, delay: 1, ease: 'power3.out' });
     }
 
-    const scrollConfig = { start: 'top 92%', end: 'bottom 8%', toggleActions: 'play reverse play reverse' };
+    const scrollConfig = { start: 'top 95%', end: 'bottom 2%', toggleActions: 'play none play reverse' };
 
     if (document.querySelector('.about-text')) {
-        gsap.to('.about-text', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.95, ease: 'power2.out' });
+        gsap.to('.about-text', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.9, ease: 'power2.out' });
     }
     if (document.querySelector('.about-stats')) {
-        gsap.to('.about-stats', { scrollTrigger: { trigger: '.about-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.95, delay: 0.2, ease: 'power2.out' });
+        gsap.to('.about-stats', { scrollTrigger: { trigger: '.about-stats', ...scrollConfig }, opacity: 1, x: 0, duration: 0.9, delay: 0.15, ease: 'power2.out' });
     }
-    if (document.querySelectorAll('.skill-card').length) {
-        gsap.to('.skill-card', { scrollTrigger: { trigger: '.skills-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.85, stagger: 0.07, ease: 'power2.out' });
-    }
-    if (document.querySelectorAll('.project-card').length) {
-        gsap.to('.project-card', { scrollTrigger: { trigger: '.projects-section', ...scrollConfig }, opacity: 1, y: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' });
-    }
-    if (document.querySelectorAll('.education-section .education-item').length) {
-        gsap.to('.education-section .education-item', { scrollTrigger: { trigger: '.education-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' });
-    }
-    if (document.querySelectorAll('.certifications-section .education-item').length) {
-        gsap.to('.certifications-section .education-item', { scrollTrigger: { trigger: '.certifications-section', ...scrollConfig }, opacity: 1, x: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' });
-    }
+    document.querySelectorAll('.skill-card').forEach((card, i) => {
+        gsap.to(card, {
+            scrollTrigger: { trigger: card, ...scrollConfig },
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            delay: (i % 3) * 0.06,
+            ease: 'power2.out'
+        });
+    });
+
+    document.querySelectorAll('.project-card').forEach((card) => {
+        gsap.to(card, {
+            scrollTrigger: { trigger: card, ...scrollConfig },
+            opacity: 1,
+            y: 0,
+            duration: 0.85,
+            ease: 'power2.out'
+        });
+    });
+
+    document.querySelectorAll('.education-item').forEach((item) => {
+        gsap.to(item, {
+            scrollTrigger: { trigger: item, ...scrollConfig },
+            opacity: 1,
+            x: 0,
+            duration: 0.85,
+            ease: 'power2.out'
+        });
+    });
 
     if (document.querySelector('.stack-table-wrapper')) {
         gsap.fromTo('.stack-table-wrapper',
-            { y: 30, opacity: 0, scale: 0.97 },
-            { scrollTrigger: { trigger: '.stack-table-wrapper', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.95, ease: 'power2.out' }
+            { y: 28, opacity: 0, scale: 0.97 },
+            { scrollTrigger: { trigger: '.stack-table-wrapper', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' }
         );
     }
 
-    if (document.querySelectorAll('.faq-item').length) {
-        gsap.fromTo('.faq-item',
-            { y: 28, opacity: 0, scale: 0.97 },
-            { scrollTrigger: { trigger: '.faq-section', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.85, stagger: 0.12, ease: 'power2.out' }
+    document.querySelectorAll('.faq-item').forEach((item) => {
+        gsap.fromTo(item,
+            { y: 24, opacity: 0, scale: 0.97 },
+            { scrollTrigger: { trigger: item, ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.8, ease: 'power2.out' }
         );
-    }
+    });
 
     if (document.querySelector('.mega-heading')) {
         gsap.fromTo('.mega-heading',
             { scale: 0.93, opacity: 0 },
-            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, scale: 1, opacity: 1, duration: 1.0, ease: 'power2.out' }
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, scale: 1, opacity: 1, duration: 0.95, ease: 'power2.out' }
         );
     }
 
     if (document.querySelector('.mega-subtitle')) {
         gsap.fromTo('.mega-subtitle',
-            { y: 22, opacity: 0 },
-            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, y: 0, opacity: 1, duration: 0.9, delay: 0.18, ease: 'power2.out' }
+            { y: 20, opacity: 0 },
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, y: 0, opacity: 1, duration: 0.85, delay: 0.15, ease: 'power2.out' }
         );
     }
 
     if (document.querySelector('.mega-cta-group')) {
         gsap.fromTo('.mega-cta-group',
-            { y: 22, opacity: 0, scale: 0.95 },
-            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.9, delay: 0.3, ease: 'power2.out' }
+            { y: 20, opacity: 0, scale: 0.95 },
+            { scrollTrigger: { trigger: '.mega-contact-section', ...scrollConfig }, y: 0, opacity: 1, scale: 1, duration: 0.85, delay: 0.25, ease: 'power2.out' }
         );
     }
 
@@ -679,25 +697,28 @@ function initGSAPAnimations() {
     document.querySelectorAll('.section-title').forEach(title => {
         gsap.fromTo(title,
             {
-                y: 22,
+                y: 20,
                 opacity: 0
             },
             {
                 y: 0,
                 opacity: 1,
-                duration: 0.85,
+                duration: 0.8,
                 ease: 'power2.out',
                 scrollTrigger: {
                     trigger: title,
-                    start: 'top 95%',
-                    end: 'bottom 5%',
-                    toggleActions: 'play reverse play reverse'
+                    start: 'top 96%',
+                    end: 'bottom 2%',
+                    toggleActions: 'play none play reverse'
                 }
             }
         );
     });
 
     ScrollTrigger.refresh();
+    window.addEventListener('load', () => {
+        ScrollTrigger.refresh();
+    }, { once: true });
 }
 
 function animateSkillBars() {
